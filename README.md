@@ -1,7 +1,7 @@
 <div align="center">
 
 <!-- Animated Header -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:101012,50:0F2E2E,100:C6FF00&height=200&section=header&text=nexnum&fontSize=80&fontColor=C6FF00&animation=fadeIn&fontAlignY=35&desc=Official%20Python%20SDK%20%E2%80%A2%20SSE%20Stream%20%E2%80%A2%20HMAC%20Webhooks%20%E2%80%A2%20CLI&descAlignY=55&descSize=18&descColor=ffffff" width="100%" alt="nexnum Python SDK"/>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:101012,50:0F2E2E,100:C6FF00&height=200&section=header&text=NexNum&fontSize=80&fontColor=C6FF00&animation=fadeIn&fontAlignY=35&desc=Official%20Python%20SDK%20%E2%80%A2%20SSE%20Stream%20%E2%80%A2%20HMAC%20Webhooks%20%E2%80%A2%20CLI&descAlignY=55&descSize=18&descColor=ffffff" width="100%" alt="NexNum Python SDK"/>
 
 <!-- Status Badges -->
 <p>
@@ -25,11 +25,11 @@
 
 <!-- Repo Stats -->
 <p>
-<img src="https://img.shields.io/github/license/NexNum/nexnum-python?style=flat-square&color=C6FF00" alt="License"/>
-<img src="https://img.shields.io/github/stars/NexNum/nexnum-python?style=flat-square&color=C6FF00" alt="Stars"/>
-<img src="https://img.shields.io/github/actions/workflow/status/NexNum/nexnum-python/ci.yml?branch=main&style=flat-square&label=CI&color=C6FF00" alt="CI"/>
+<a href="LICENSE"><img src="https://img.shields.io/github/license/NexNum/nexnum-python?style=flat-square&label=License&labelColor=101012&color=C6FF00" alt="License"/></a>
+<a href="https://github.com/NexNum/nexnum-python/stargazers"><img src="https://img.shields.io/github/stars/NexNum/nexnum-python?style=flat-square&label=Stars&labelColor=101012&color=C6FF00" alt="Stars"/></a>
+<a href="https://github.com/NexNum/nexnum-python/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/NexNum/nexnum-python/ci.yml?branch=main&style=flat-square&label=CI&labelColor=101012&color=C6FF00" alt="CI"/></a>
 <img src="https://img.shields.io/badge/PyPI-v1.0.0_Pending-0F2E2E?style=flat-square&logo=pypi&logoColor=white" alt="PyPI"/>
-<img src="https://img.shields.io/badge/PRs-Welcome-C6FF00?style=flat-square" alt="PRs Welcome"/>
+<img src="https://img.shields.io/badge/PRs-Welcome-C6FF00?style=flat-square&labelColor=101012" alt="PRs Welcome"/>
 </p>
 
 <!-- Quick Actions -->
@@ -54,7 +54,7 @@
 
 ## Table of Contents
 
-- [What is `nexnum`?](#what-is-nexnum)
+- [What is NexNum?](#what-is-nexnum)
 - [System Architecture](#system-architecture)
 - [Installation & Configuration](#installation--configuration)
 - [Quick Start](#quick-start)
@@ -74,15 +74,11 @@
 
 ---
 
-## What is `nexnum`?
+## What is NexNum?
 
-`nexnum` is the **official Python SDK, Server-Sent Events (SSE) streaming client, HMAC-SHA256 webhook verification toolkit, and CLI** for the [NexNum Carrier Wire API](https://nexnum.in/en/api-docs) (`/stubs/handler_api.php`).
+NexNum (`nexnum`) is the **official Python SDK, Server-Sent Events (SSE) streaming client, HMAC-SHA256 webhook verification toolkit, and CLI** for the [NexNum Carrier Wire API](https://nexnum.in/en/api-docs) (`/stubs/handler_api.php`).
 
 Built for production OTP bots, automated QA suites, and enterprise verification pipelines, it covers every Carrier Wire endpoint with strict Pydantic v2 models, zero-bloat core dependencies (`httpx` + `pydantic`), deterministic provider pinning, automatic SSE-to-polling fallback, and constant-time webhook signature verification.
-
-<table>
-<tr>
-<td width="50%">
 
 ### Core SDK Capabilities
 
@@ -97,9 +93,6 @@ Built for production OTP bots, automated QA suites, and enterprise verification 
 | **Live SSE Stream** | `watchStatus` decoder with keepalive & terminal handling |
 | **Terminal CLI** | 15 `nexnum` commands with `--json` & optional Rich tables |
 
-</td>
-<td width="50%">
-
 ### Security & Developer Experience
 
 | Feature | Description |
@@ -112,10 +105,6 @@ Built for production OTP bots, automated QA suites, and enterprise verification 
 | **Safe Icon Downloader** | Rejects HTML/JSON soft-redirect pages & path traversal |
 | **Strict Static Typing** | PEP 561 `py.typed` + `mypy --strict` clean (`0` errors) |
 | **Zero Bloat Core** | Only `httpx` and `pydantic`; CLI/FastAPI/Flask are extras |
-
-</td>
-</tr>
-</table>
 
 ---
 
@@ -674,11 +663,8 @@ Releases use **PyPI Trusted Publishing** via [`.github/workflows/publish.yml`](.
 
 ## Documentation & Links
 
-<table>
-<tr>
-<td width="50%">
+### Platform Resources
 
-#### Platform Resources
 | Link | Description |
 |------|-------------|
 | [NexNum Platform](https://nexnum.in) | Main web application & dashboard |
@@ -686,20 +672,14 @@ Releases use **PyPI Trusted Publishing** via [`.github/workflows/publish.yml`](.
 | [OpenAPI 3.1 Schema](https://nexnum.in/openapi.yaml) | Machine-readable gateway schema |
 | [Telegram Support](https://t.me/NexNumSupport) | Direct developer & ops support |
 
-</td>
-<td width="50%">
+### Repository Docs
 
-#### Repository Docs
 | Doc | Description |
 |-----|-------------|
 | [CHANGELOG.md](CHANGELOG.md) | Release history & breaking changes |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Local dev setup, checks & commit conventions |
 | [SECURITY.md](SECURITY.md) | Disclosure policy & HMAC best practices |
 | [LICENSE](LICENSE) | MIT License text |
-
-</td>
-</tr>
-</table>
 
 ---
 
@@ -716,7 +696,7 @@ Releases use **PyPI Trusted Publishing** via [`.github/workflows/publish.yml`](.
 
 <br/>
 
-Official SDK by [**NexNum**](https://github.com/NexNum)
+Official Python SDK by [**NexNum**](https://github.com/NexNum)
 
 <br/>
 
@@ -732,6 +712,6 @@ Official SDK by [**NexNum**](https://github.com/NexNum)
 
 <br/><br/>
 
-<sub>If `nexnum` helps your workflow, consider giving it a star!</sub>
+<sub>If NexNum helps your workflow, consider giving it a star!</sub>
 
 </div>
