@@ -18,8 +18,18 @@ def _mock_handler(request: httpx.Request) -> httpx.Response:
     params = dict(request.url.params)
     action = params.get("action")
 
+    if request.url.path.endswith("html-fallback.svg"):
+        return httpx.Response(
+            200,
+            headers={"content-type": "text/html; charset=utf-8"},
+            content=b"<!DOCTYPE html><html><body>Not found</body></html>",
+        )
     if request.url.path.endswith(".svg"):
-        return httpx.Response(200, content=b"<svg></svg>")
+        return httpx.Response(
+            200,
+            headers={"content-type": "image/svg+xml"},
+            content=b"<svg></svg>",
+        )
 
     if action == "getBalance":
         return httpx.Response(
@@ -176,6 +186,33 @@ def test_sync_client_full_lifecycle_and_icons(tmp_path: Path) -> None:
         saved = client.download_icons(tmp_path, limit=2)
         assert len(saved) == 2
         assert all(p.exists() for p in saved)
+
+
+def test_download_icons_skips_html_soft_404(tmp_path: Path) -> None:
+    def _handler(request: httpx.Request) -> httpx.Response:
+        if request.url.params.get("action") == "getCountriesList":
+            return httpx.Response(
+                200,
+                json={
+                    "countries": [
+                        {
+                            "id": 1,
+                            "name": "BadFlag",
+                            "code": "bf",
+                            "flagIcon": "/assets/icons/flags/html-fallback.svg",
+                        }
+                    ]
+                },
+            )
+        if request.url.params.get("action") == "getServicesList":
+            return httpx.Response(200, json={"services": []})
+        return _mock_handler(request)
+
+    http = httpx.Client(transport=httpx.MockTransport(_handler))
+    with NexNumClient(api_key="nxn_test_key", http_client=http) as client:
+        saved = client.download_icons(tmp_path)
+    assert saved == []
+    assert list(tmp_path.rglob("*.svg")) == []
 
 
 def test_activation_auto_cancels_on_unhandled_error() -> None:
