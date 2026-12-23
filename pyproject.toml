@@ -64,6 +64,9 @@ nexnum = "nexnum.cli:main"
 Homepage = "https://nexnum.in"
 Documentation = "https://nexnum.in/en/api-docs"
 "OpenAPI Schema" = "https://nexnum.in/openapi.yaml"
+Repository = "https://github.com/FlashTheFire/nexnum-python"
+Issues = "https://github.com/FlashTheFire/nexnum-python/issues"
+Changelog = "https://github.com/FlashTheFire/nexnum-python/blob/main/CHANGELOG.md"
 Support = "https://t.me/NexNumSupport"
 
 [tool.hatch.version]

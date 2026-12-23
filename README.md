@@ -25,6 +25,7 @@ Official Python SDK, Server-Sent Events (SSE) streaming client, HMAC-SHA256 webh
 ## Installation
 
 ```bash
+# Once published to PyPI:
 pip install nexnum
 
 # Optional extras
@@ -32,6 +33,9 @@ pip install "nexnum[cli]"       # Rich-formatted CLI tables
 pip install "nexnum[fastapi]"   # FastAPI webhook adapter
 pip install "nexnum[flask]"     # Flask webhook adapter
 pip install "nexnum[all]"       # Everything
+
+# Install directly from GitHub before PyPI release:
+pip install "git+https://github.com/FlashTheFire/nexnum-python.git"
 ```
 
 Set your API key from **NexNum Dashboard → Settings → Developers**:

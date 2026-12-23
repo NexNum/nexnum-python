@@ -5,18 +5,37 @@ on:
     tags: ["v*"]
 
 permissions:
-  id-token: write
   contents: read
 
 jobs:
-  publish:
+  check:
     runs-on: ubuntu-latest
-    environment: pypi
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python -m pip install --upgrade pip build
+      - run: python -m pip install --upgrade pip build twine
+      - run: pip install -e ".[dev,fastapi,flask]"
+      - run: ruff check src tests examples
+      - run: mypy src/nexnum
+      - run: pytest
       - run: python -m build
+      - run: twine check --strict dist/*
+
+  publish:
+    needs: check
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --upgrade pip build twine
+      - run: python -m build
+      - run: twine check --strict dist/*
       - uses: pypa/gh-action-pypi-publish@release/v1
