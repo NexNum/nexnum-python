@@ -14,7 +14,12 @@ def test_catalog_enrichment_and_lookups() -> None:
     countries = enrich_countries(
         [
             Country(id=22, name="India", code="in", flagIcon="/assets/icons/flags/in.svg"),
-            Country(id=187, name="United States", code="us", countryIcon="/assets/icons/flags/us.svg"),
+            Country(
+                id=187,
+                name="United States",
+                code="us",
+                countryIcon="/assets/icons/flags/us.svg",
+            ),
         ],
         "https://nexnum.in",
     )
@@ -52,8 +57,18 @@ def test_flatten_quotes_filters_and_sorts() -> None:
                 cost=8.0,
                 count=60,
                 providers={
-                    "4591": ProviderPrice(count=50, price=8.0, provider_id="4591", provider_name="NexSms"),
-                    "6819": ProviderPrice(count=10, price=11.0, provider_id="6819", provider_name="NexRush"),
+                    "4591": ProviderPrice(
+                        count=50,
+                        price=8.0,
+                        provider_id="4591",
+                        provider_name="NexSms",
+                    ),
+                    "6819": ProviderPrice(
+                        count=10,
+                        price=11.0,
+                        provider_id="6819",
+                        provider_name="NexRush",
+                    ),
                 },
             )
         }

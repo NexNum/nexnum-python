@@ -21,7 +21,6 @@ from nexnum.webhooks import (
     verify_webhook_signature,
 )
 
-
 SECRET = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
 
 

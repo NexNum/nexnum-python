@@ -23,14 +23,25 @@ def _mock_handler(request: httpx.Request) -> httpx.Response:
 
     if action == "getBalance":
         return httpx.Response(
-            200, json={"status": "success", "balance": 150.25, "currency": "POINTS", "display": "150.25"}
+            200,
+            json={
+                "status": "success",
+                "balance": 150.25,
+                "currency": "POINTS",
+                "display": "150.25",
+            },
         )
     if action == "getCountriesList":
         return httpx.Response(
             200,
             json={
                 "countries": [
-                    {"id": 22, "name": "India", "code": "in", "flagIcon": "/assets/icons/flags/in.svg"}
+                    {
+                        "id": 22,
+                        "name": "India",
+                        "code": "in",
+                        "flagIcon": "/assets/icons/flags/in.svg",
+                    }
                 ]
             },
         )
@@ -39,7 +50,12 @@ def _mock_handler(request: httpx.Request) -> httpx.Response:
             200,
             json={
                 "services": [
-                    {"id": 777, "name": "Zepto", "code": "zpt", "serviceIcon": "/assets/icons/services/zepto.svg"}
+                    {
+                        "id": 777,
+                        "name": "Zepto",
+                        "code": "zpt",
+                        "serviceIcon": "/assets/icons/services/zepto.svg",
+                    }
                 ]
             },
         )
@@ -55,7 +71,12 @@ def _mock_handler(request: httpx.Request) -> httpx.Response:
                         "cost": 8.0,
                         "count": 50,
                         "providers": {
-                            "4591": {"count": 50, "price": 8.0, "provider_id": "4591", "provider_name": "NexSms"}
+                            "4591": {
+                                "count": 50,
+                                "price": 8.0,
+                                "provider_id": "4591",
+                                "provider_name": "NexSms",
+                            }
                         },
                     }
                 }
@@ -63,7 +84,10 @@ def _mock_handler(request: httpx.Request) -> httpx.Response:
         )
     if action == "getNumber":
         if params.get("service") == "0":
-            return httpx.Response(200, json={"status": "error", "code": "NO_NUMBERS", "message": "Empty"})
+            return httpx.Response(
+                200,
+                json={"status": "error", "code": "NO_NUMBERS", "message": "Empty"},
+            )
         return httpx.Response(
             200,
             json={
@@ -81,7 +105,8 @@ def _mock_handler(request: httpx.Request) -> httpx.Response:
             "event: status\n"
             'data: {"status":"STATUS_WAIT_CODE","activationId":"act_999","code":""}\n\n'
             "event: status\n"
-            'data: {"status":"STATUS_OK","activationId":"act_999","code":"482910","sender":"Zepto"}\n\n'
+            'data: {"status":"STATUS_OK","activationId":"act_999",'
+            '"code":"482910","sender":"Zepto"}\n\n'
             'event: done\ndata: {"reason":"terminal"}\n\n'
         )
         return httpx.Response(200, headers={"content-type": "text/event-stream"}, text=body)
@@ -103,7 +128,10 @@ def _mock_handler(request: httpx.Request) -> httpx.Response:
     if action == "setStatus":
         st = params.get("status")
         msg = "ACCESS_CANCEL" if st in {"8", "-1"} else "ACCESS_ACTIVATION"
-        return httpx.Response(200, json={"status": "success", "message": msg, "activationId": params.get("id")})
+        return httpx.Response(
+            200,
+            json={"status": "success", "message": msg, "activationId": params.get("id")},
+        )
     if action == "getNumbersStatus":
         return httpx.Response(
             200,
@@ -158,9 +186,12 @@ def test_activation_auto_cancels_on_unhandled_error() -> None:
         return _mock_handler(request)
 
     http = httpx.Client(transport=httpx.MockTransport(_tracking))
-    with NexNumClient(api_key="nxn_test_key", http_client=http) as client:
-        with pytest.raises(RuntimeError), client.activate(service=777, country=22):
-            raise RuntimeError("boom")
+    with (
+        NexNumClient(api_key="nxn_test_key", http_client=http) as client,
+        pytest.raises(RuntimeError),
+        client.activate(service=777, country=22),
+    ):
+        raise RuntimeError("boom")
     assert "setStatus:8" in calls
 
 
