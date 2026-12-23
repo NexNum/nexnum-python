@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import contextlib
 import time
 from collections.abc import Iterator, Sequence
 from pathlib import Path
@@ -17,7 +18,14 @@ from ._http import (
     decode_gateway_response,
     should_retry_status,
 )
-from .catalog import CatalogIndex, SortKey, TTLCache, enrich_countries, enrich_services, flatten_quotes
+from .catalog import (
+    CatalogIndex,
+    SortKey,
+    TTLCache,
+    enrich_countries,
+    enrich_services,
+    flatten_quotes,
+)
 from .config import AuthMode, ClientConfig
 from .exceptions import (
     ActivationCancelledError,
@@ -86,11 +94,14 @@ class Activation:
         exc_val: BaseException | None,
         exc_tb: TracebackType | None,
     ) -> None:
-        if exc_type is not None and self.auto_cancel_on_error and not self.received_sms and not self.closed:
-            try:
+        if (
+            exc_type is not None
+            and self.auto_cancel_on_error
+            and not self.received_sms
+            and not self.closed
+        ):
+            with contextlib.suppress(EarlyCancelDeniedError, NexNumAPIError, NexNumNetworkError):
                 self.cancel()
-            except (EarlyCancelDeniedError, NexNumAPIError, NexNumNetworkError):
-                pass
 
     def status(self) -> ActivationStatusResponse:
         res = self._client.get_status(self.id)
@@ -330,7 +341,7 @@ class NexNumClient:
         sort_by: SortKey = "lowest_price",
         use_cache: bool = True,
     ) -> list[RouteQuote]:
-        """Return flattened quotes enriched with country flags, service logos, and provider names."""
+        """Return enriched quotes with country flags, service logos, and provider names."""
         catalog = self.get_catalog(use_cache=use_cache)
         resolved_country: int | str | None = country
         resolved_service: int | str | None = service
@@ -514,7 +525,12 @@ class NexNumClient:
             {"id": activation_id},
             include_json_format=False,
         )
-        timeout = httpx.Timeout(connect=self.config.timeout, read=read_timeout, write=10.0, pool=10.0)
+        timeout = httpx.Timeout(
+            connect=self.config.timeout,
+            read=read_timeout,
+            write=10.0,
+            pool=10.0,
+        )
         try:
             with self._client.stream(
                 "GET",

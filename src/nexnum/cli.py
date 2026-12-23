@@ -65,7 +65,11 @@ def build_parser() -> argparse.ArgumentParser:
     p_quotes.add_argument("--service", default=None)
     p_quotes.add_argument("--provider", default=None, help="4-digit provider ID or display name")
     p_quotes.add_argument("--max-price", type=float, default=None)
-    p_quotes.add_argument("--sort", choices=["lowest_price", "most_stock", "provider_name"], default="lowest_price")
+    p_quotes.add_argument(
+        "--sort",
+        choices=["lowest_price", "most_stock", "provider_name"],
+        default="lowest_price",
+    )
     p_quotes.add_argument("--limit", type=int, default=25)
 
     p_buy = sub.add_parser("buy", help="Purchase a virtual SIM number")

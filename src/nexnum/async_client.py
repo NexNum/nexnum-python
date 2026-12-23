@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import contextlib
 import time
 from collections.abc import AsyncIterator, Sequence
 from pathlib import Path
@@ -18,7 +19,14 @@ from ._http import (
     decode_gateway_response,
     should_retry_status,
 )
-from .catalog import CatalogIndex, SortKey, TTLCache, enrich_countries, enrich_services, flatten_quotes
+from .catalog import (
+    CatalogIndex,
+    SortKey,
+    TTLCache,
+    enrich_countries,
+    enrich_services,
+    flatten_quotes,
+)
 from .config import AuthMode, ClientConfig
 from .exceptions import (
     ActivationCancelledError,
@@ -87,11 +95,14 @@ class AsyncActivation:
         exc_val: BaseException | None,
         exc_tb: TracebackType | None,
     ) -> None:
-        if exc_type is not None and self.auto_cancel_on_error and not self.received_sms and not self.closed:
-            try:
+        if (
+            exc_type is not None
+            and self.auto_cancel_on_error
+            and not self.received_sms
+            and not self.closed
+        ):
+            with contextlib.suppress(EarlyCancelDeniedError, NexNumAPIError, NexNumNetworkError):
                 await self.cancel()
-            except (EarlyCancelDeniedError, NexNumAPIError, NexNumNetworkError):
-                pass
 
     async def status(self) -> ActivationStatusResponse:
         res = await self._client.get_status(self.id)
