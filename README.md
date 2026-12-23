@@ -28,7 +28,7 @@
 <a href="LICENSE"><img src="https://img.shields.io/github/license/NexNum/nexnum-python?style=flat-square&label=License&labelColor=101012&color=C6FF00" alt="License"/></a>
 <a href="https://github.com/NexNum/nexnum-python/stargazers"><img src="https://img.shields.io/github/stars/NexNum/nexnum-python?style=flat-square&label=Stars&labelColor=101012&color=C6FF00" alt="Stars"/></a>
 <a href="https://github.com/NexNum/nexnum-python/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/NexNum/nexnum-python/ci.yml?branch=main&style=flat-square&label=CI&labelColor=101012&color=C6FF00" alt="CI"/></a>
-<img src="https://img.shields.io/badge/PyPI-v1.0.0_Pending-0F2E2E?style=flat-square&logo=pypi&logoColor=white" alt="PyPI"/>
+<a href="https://pypi.org/project/nexnum/"><img src="https://img.shields.io/pypi/v/nexnum?style=flat-square&label=PyPI&labelColor=101012&color=C6FF00&logo=pypi&logoColor=white" alt="PyPI"/></a>
 <img src="https://img.shields.io/badge/PRs-Welcome-C6FF00?style=flat-square&labelColor=101012" alt="PRs Welcome"/>
 </p>
 
@@ -149,18 +149,17 @@ flowchart TB
 ### Install
 
 ```bash
-# Install directly from the official GitHub repository (available now)
-pip install "git+https://github.com/NexNum/nexnum-python.git"
-
-# With optional extras
-pip install "nexnum[cli] @ git+https://github.com/NexNum/nexnum-python.git"      # Rich tables
-pip install "nexnum[fastapi] @ git+https://github.com/NexNum/nexnum-python.git"  # FastAPI adapter
-pip install "nexnum[flask] @ git+https://github.com/NexNum/nexnum-python.git"    # Flask adapter
-pip install "nexnum[all] @ git+https://github.com/NexNum/nexnum-python.git"      # All extras
-
-# Once v1.0.0 is published to PyPI:
+# Install from PyPI
 pip install nexnum
-pip install "nexnum[all]"
+
+# Optional extras
+pip install "nexnum[cli]"       # Rich-formatted CLI tables
+pip install "nexnum[fastapi]"   # FastAPI webhook adapter
+pip install "nexnum[flask]"     # Flask webhook adapter
+pip install "nexnum[all]"       # Everything
+
+# Or install latest main directly from GitHub
+pip install "git+https://github.com/NexNum/nexnum-python.git"
 ```
 
 ### Environment Variables
