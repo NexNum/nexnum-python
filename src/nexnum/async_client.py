@@ -51,7 +51,7 @@ from .models import (
     StatusUpdateResult,
 )
 from .sse import iter_sse_lines_async
-from .urls import safe_asset_filename
+from .urls import is_image_payload, safe_asset_filename
 
 
 class AsyncActivation:
@@ -405,9 +405,15 @@ class AsyncNexNumClient:
             async with sem:
                 try:
                     res = await self._client.get(url, follow_redirects=True)
-                    if res.is_success and res.content:
-                        dest.write_bytes(res.content)
-                        return dest
+                    content_type = res.headers.get("content-type")
+                    if res.is_success and is_image_payload(content_type, res.content):
+                        final_dest = folder / safe_asset_filename(
+                            stem,
+                            str(res.url),
+                            content_type=content_type,
+                        )
+                        final_dest.write_bytes(res.content)
+                        return final_dest
                 except httpx.HTTPError:
                     return None
             return None

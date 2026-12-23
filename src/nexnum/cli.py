@@ -294,7 +294,16 @@ def main(argv: Sequence[str] | None = None) -> int:
                 files = client.download_icons(
                     args.out, limit=args.limit, overwrite=args.overwrite
                 )
-                print(f"Downloaded {len(files)} icon(s) to {args.out}")
+                if args.json:
+                    _print_json(
+                        {
+                            "output": args.out,
+                            "count": len(files),
+                            "files": [str(p) for p in files],
+                        }
+                    )
+                else:
+                    print(f"Downloaded {len(files)} icon(s) to {args.out}")
                 return 0
 
     except (NexNumError, ValueError) as exc:
